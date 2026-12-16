@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <title>Mine Only</title>
+    <script type="module" crossorigin src="./assets/index-DqvQIsdN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BFPRCgcn.css">
+  </head>
+  <body>
+    <header class="top">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 1.8 20.5 5v6.2c0 5.2-3.5 9.4-8.5 11-5-1.6-8.5-5.8-8.5-11V5L12 1.8Z" fill="#0f766e" />
+        <path d="M7.8 11.9l3 3 5.4-5.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="brand" data-app-name>Mine Only</span>
+    </header>
+
+    <main>
+      <!-- Home -->
+      <section id="home">
+        <div class="hero">
+          <h1>Post your child.<br />Blur everyone else.</h1>
+          <p>Photos and videos from school and club events, made safe to share.</p>
+        </div>
+
+        <div class="card">
+          <div class="step">Step 1</div>
+          <h2>Your children</h2>
+          <p class="muted">Add a few clear photos of each child so we know who to keep in focus.</p>
+          <div id="children" class="chips"></div>
+          <button id="addChild" class="btn">+ Add a child</button>
+        </div>
+
+        <div class="card">
+          <div class="step">Step 2</div>
+          <h2>Make photos or a video safe</h2>
+          <p class="muted" id="pickHint">Every face we don't recognise as yours is blurred.</p>
+          <label class="btn primary" id="pickLabel">
+            <input type="file" id="pick" accept="image/*,video/*" multiple hidden />
+            Choose photos or a video
+          </label>
+        </div>
+
+        <p id="error" class="error" hidden></p>
+        <p class="privacy">
+          <span aria-hidden="true">🔒</span> Everything happens on this device. Your photos, videos and your
+          children's faces are never uploaded.
+        </p>
+      </section>
+
+      <!-- Working -->
+      <section id="busy" hidden>
+        <div class="card center">
+          <div class="spinner" aria-hidden="true"></div>
+          <h2 id="busyTitle">Working…</h2>
+          <p class="muted" id="busyDetail"></p>
+          <div class="bar"><div id="busyBar"></div></div>
+          <button id="busyCancel" class="btn ghost" hidden>Cancel</button>
+        </div>
+      </section>
+
+      <!-- Photo review -->
+      <section id="review" hidden>
+        <div class="card">
+          <h2>Check before you post</h2>
+          <div id="pager" class="pager" hidden>
+            <button id="prevPhoto" class="btn round" type="button" aria-label="Previous photo">&lsaquo;</button>
+            <span id="pagerText">Photo 1 of 1</span>
+            <button id="nextPhoto" class="btn round" type="button" aria-label="Next photo">&rsaquo;</button>
+          </div>
+          <p id="reviewSummary" class="summary"></p>
+          <div class="stage" id="photoStage"><canvas id="preview"></canvas></div>
+          <div id="strip" class="strip" hidden></div>
+          <p class="muted small">
+            Tap a face to switch it between kept and blurred. Tap anywhere else to add a blur we missed.
+          </p>
+          <p id="reviewNote" class="muted small" hidden></p>
+          <div class="actions">
+            <button id="savePhoto" class="btn primary">Save photo</button>
+            <button id="sharePhoto" class="btn" hidden>Share</button>
+            <button id="dropPhoto" class="btn ghost" hidden>Leave this one out</button>
+            <button class="btn ghost" data-home>Start again</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video review -->
+      <section id="vreview" hidden>
+        <div class="card">
+          <h2>Faces in your video</h2>
+          <p id="vSummary" class="summary"></p>
+          <div id="trackGrid" class="tracks"></div>
+          <p class="muted small">Tap a face to switch it between kept and blurred.</p>
+          <div class="actions">
+            <button id="makeVideo" class="btn primary">Create safe video</button>
+            <button class="btn ghost" data-home>Start again</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video result -->
+      <section id="vdone" hidden>
+        <div class="card">
+          <h2>Your video is ready</h2>
+          <p class="muted">Watch it through once before posting.</p>
+          <div class="stage"><video id="resultVideo" controls playsinline></video></div>
+          <div class="actions">
+            <button id="saveVideo" class="btn primary">Save video</button>
+            <button id="shareVideo" class="btn" hidden>Share</button>
+            <button id="backToTracks" class="btn ghost">Change faces</button>
+            <button class="btn ghost" data-home>Start again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="credit">&copy; 2026 &middot; Concept: Rob Hardman &middot; Build: Garry Paton<br />Hosted by Finite Productions</footer>
+
+    <!-- Add / edit child -->
+    <dialog id="enrol">
+      <form method="dialog" class="enrol">
+        <h2 id="enrolTitle">Add a child</h2>
+        <label class="field">
+          <span>Name</span>
+          <input id="enrolName" type="text" autocomplete="off" maxlength="24" placeholder="e.g. Sam" />
+        </label>
+        <label class="btn" id="enrolPickLabel">
+          <input type="file" id="enrolPick" accept="image/*" multiple hidden />
+          Choose photos of them
+        </label>
+        <p class="muted small" id="enrolHint">
+          3 to 5 clear, front-facing photos work best. Tap to choose which face is theirs.
+        </p>
+        <div id="enrolFaces" class="tracks"></div>
+        <div class="actions">
+          <button id="enrolSave" class="btn primary" value="save" disabled>Save</button>
+          <button id="enrolRemove" class="btn danger" value="remove" hidden>Remove child</button>
+          <button class="btn ghost" value="cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+  </body>
+</html>
